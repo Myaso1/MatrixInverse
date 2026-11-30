@@ -7,21 +7,22 @@ bool readDouble(double& number, std::istream& stream) {
     return true;
 }
 
-bool readMatrix(int argc, char** argv, int& n, int& m, Matrix& matrix) {
+bool readMatrix(int argc, char** argv, int& n, int& m, int& numThreads, Matrix& matrix) {
     int k;
     
-    if (argc < 4) {
+    if (argc < 5) {
         std::cout << "Invalid number of arguments\n";
         return false;
     }
 
     try {
-        size_t pos1, pos2, pos3;
+        size_t pos1, pos2, pos3, pos4;
         n = std::stoi(argv[1], &pos1);
         m = std::stoi(argv[2], &pos2);
         k = std::stoi(argv[3], &pos3);
+        numThreads = std::stoi(argv[4], &pos4);
 
-        if (argv[1][pos1] != '\0' || argv[2][pos2] != '\0' || argv[3][pos3] != '\0' || n < 1 || m < 0 || k < 0 || k > 4 || m > n) {
+        if (argv[1][pos1] != '\0' || argv[2][pos2] != '\0' || argv[3][pos3] != '\0' || argv[4][pos4] != '\0' || n < 1 || m < 0 || k < 0 || k > 4 || m > n || numThreads < 1 || numThreads > 8) {
             throw std::runtime_error("Invalid argument values");
         }
     } catch (const std::exception& e) {
@@ -34,12 +35,12 @@ bool readMatrix(int argc, char** argv, int& n, int& m, Matrix& matrix) {
     if (k == 0) {
         std::ifstream inputFile;
 
-        if (argc < 5) {
+        if (argc < 6) {
             std::cout << "No input file name\n";
             return false;
         }
         
-        inputFile.open(argv[4]);
+        inputFile.open(argv[5]);
         if (!inputFile.is_open()) {
             std::cout << "Could not open file\n";
             return false;

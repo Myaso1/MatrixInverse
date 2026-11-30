@@ -13,7 +13,7 @@ union DoublePair {
 };
 
 bool nullifyCell(Matrix& A, int n, int i, int j);
-void nullifyMatrix(Matrix& A, int n);
+void nullifyMatrix(Matrix& A, int n, int numThreads);
 bool isDet0(const Matrix& A, int n);
-void invertMatrix(const Matrix& A, Matrix& B, int n);
+void invertMatrix(const Matrix& A, Matrix& B, int n, int numThreads);
 double calculateError(const Matrix& A, const Matrix& B, int n);
